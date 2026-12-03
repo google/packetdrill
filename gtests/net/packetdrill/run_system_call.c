@@ -861,6 +861,29 @@ static bool scm_opt_stats_expect_eq(struct state *state,
 	return true;
 }
 
+static char *cmsg_data_to_str(const void *data, size_t len)
+{
+	const u8 *bytes = data;
+	char *str = NULL;
+	size_t size = 0;
+	FILE *s;
+	size_t i;
+
+	s = open_memstream(&str, &size);
+	if (len == sizeof(int)) {
+		int val;
+
+		memcpy(&val, data, sizeof(val));
+		fprintf(s, "%d", val);
+	} else {
+		fprintf(s, "0x");
+		for (i = 0; i < len; i++)
+			fprintf(s, "%02x", bytes[i]);
+	}
+	fclose(s);
+	return str;
+}
+
 /* Check if the cmsg in actual is the same as the one in expected. */
 static bool cmsg_expect_eq(struct state *state, struct msghdr *expect,
 			   struct msghdr *actual, char **error)
@@ -933,9 +956,15 @@ static bool cmsg_expect_eq(struct state *state, struct msghdr *expect,
 				return false;
 		} else if (memcmp((char *)adata,  /* byte-to-byte */
 				  (char *)edata, acm->cmsg_len - hdr_len)) {
+			size_t len = acm->cmsg_len - hdr_len;
+			char *estr = cmsg_data_to_str(edata, len);
+			char *astr = cmsg_data_to_str(adata, len);
+
 			asprintf(error,
 				 "Bad data in cmsg %d: expected=%s actual=%s",
-				 i, (char *)edata, (char *)adata);
+				 i, estr, astr);
+			free(estr);
+			free(astr);
 			return false;
 		}
 	}
