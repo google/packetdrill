@@ -285,6 +285,14 @@ struct int_symbol platform_symbols_table[] = {
 	{ SIOCINQ,                          "SIOCINQ"                         },
 #endif
 
+#ifdef SIOCOUTQ
+	{ SIOCOUTQ,                         "SIOCOUTQ"                        },
+#endif
+
+#ifdef SIOCOUTQNSD
+	{ SIOCOUTQNSD,                      "SIOCOUTQNSD"                     },
+#endif
+
 #ifdef FIONREAD
 	{ FIONREAD,                         "FIONREAD"                        },
 #endif
