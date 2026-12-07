@@ -49,10 +49,14 @@
 /* TCP socket options used by Linux kernels under test but not in
  * standard Linux header files.
  */
+#define TCP_WINDOW_CLAMP         10  /* Bound advertised window */
 #define TCP_COOKIE_TRANSACTIONS  15  /* TCP Cookie Transactions */
 #define TCP_THIN_LINEAR_TIMEOUTS 16  /* Use linear timeouts for thin streams */
 #define TCP_THIN_DUPACK          17  /* Fast retrans. after 1 dupack */
 #define TCP_USER_TIMEOUT         18  /* How long to retry losses */
+#define TCP_REPAIR               19  /* TCP sock is under repair right now */
+#define TCP_REPAIR_QUEUE         20
+#define TCP_QUEUE_SEQ            21
 #define TCP_FASTOPEN             23  /* TCP Fast Open: data in SYN */
 #define TCP_TIMESTAMP            24
 #define TCP_NOTSENT_LOWAT        25  /* limit unsent bytes in write queue */
@@ -61,6 +65,7 @@
 #define TCP_SAVED_SYN            28  /* Get SYN headers recorded for connection */
 #define TCP_REPAIR_WINDOW        29  /* Get/set window parameters */
 #define TCP_FASTOPEN_CONNECT     30  /* Attempt FastOpen with connect */
+#define TCP_ULP                  31  /* Attach a ULP to a TCP connection */
 #define TCP_FASTOPEN_KEY         33  /* Set the key for Fast Open (cookie) */
 #define TCP_FASTOPEN_NO_COOKIE   34  /* Enable TFO without a TFO cookie */
 
@@ -70,6 +75,17 @@
 #endif
 
 #define TCP_TX_DELAY		 37
+#define TCP_RTO_MAX_MS		 44  /* max rto time in ms */
+#define TCP_RTO_MIN_US		 45  /* min rto time in us */
+#define TCP_DELACK_MAX_US	 46  /* max delayed ack time in us */
+
+#define TCP_REPAIR_ON		 1
+#define TCP_REPAIR_OFF		 0
+#define TCP_REPAIR_OFF_NO_WP	 -1  /* Turn off without window probes */
+
+#define TCP_NO_QUEUE		 0
+#define TCP_RECV_QUEUE		 1
+#define TCP_SEND_QUEUE		 2
 
 /* Linux TCP values for bits in tcp_info tcpi_options field, from:
  *   git show net-next/main:include/uapi/linux/tcp.h
