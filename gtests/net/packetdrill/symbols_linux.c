@@ -164,6 +164,7 @@ struct int_symbol platform_symbols_table[] = {
 	{ SCM_TSTAMP_SND,		    "SCM_TSTAMP_SND"		      },
 	{ SCM_TSTAMP_SCHED,		    "SCM_TSTAMP_SCHED"		      },
 	{ SCM_TSTAMP_ACK,		    "SCM_TSTAMP_ACK"		      },
+	{ SCM_TSTAMP_COMPLETION,            "SCM_TSTAMP_COMPLETION"           },
 	{ SCM_TIMESTAMPING_OPT_STATS,       "SCM_TIMESTAMPING_OPT_STATS"      },
 	{ SCM_TIMESTAMPING_PKTINFO,         "SCM_TIMESTAMPING_PKTINFO"        },
 	{ SCM_TS_OPT_ID,                    "SCM_TS_OPT_ID"                   },
@@ -428,11 +429,6 @@ struct int_symbol platform_symbols_table[] = {
 #ifdef SIOCINQ
 	{ SIOCINQ,                          "SIOCINQ"                         },
 #endif
-#ifdef SIOCOUTQ
-	{ SIOCOUTQ,                         "SIOCOUTQ"                        },
-#endif
-	{ SIOCOUTQNSD,                      "SIOCOUTQNSD"                     },
-	{ SIOCATMARK,                       "SIOCATMARK"                      },
 
 #ifdef SIOCOUTQ
 	{ SIOCOUTQ,                         "SIOCOUTQ"                        },
@@ -440,6 +436,10 @@ struct int_symbol platform_symbols_table[] = {
 
 #ifdef SIOCOUTQNSD
 	{ SIOCOUTQNSD,                      "SIOCOUTQNSD"                     },
+#endif
+
+#ifdef SIOCATMARK
+	{ SIOCATMARK,                       "SIOCATMARK"                      },
 #endif
 
 #ifdef FIONREAD
