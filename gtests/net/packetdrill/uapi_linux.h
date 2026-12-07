@@ -39,6 +39,18 @@
 
 /* From Linux include/uapi/asm-generic/socket.h: */
 
+#define SO_SNDBUFFORCE		32
+#define SO_RCVBUFFORCE		33
+#define SO_PASSSEC		34
+#define SO_PROTOCOL		38
+#define SO_DOMAIN		39
+#define SO_RXQ_OVFL		40
+#define SO_PEEK_OFF		42
+#define SO_NOFCS		43
+#define SO_LOCK_FILTER		44
+#define SO_SELECT_ERR_QUEUE	45
+#define SO_BUSY_POLL		46
+
 #define SO_MAX_PACING_RATE      47
 
 #define SO_BPF_EXTENSIONS	48
@@ -67,6 +79,44 @@
 
 #define SO_ZEROCOPY		60
 
+#define SO_BINDTOIFINDEX	62
+#define SO_TIMESTAMP_NEW	63
+#define SO_TIMESTAMPNS_NEW	64
+#define SO_TIMESTAMPING_NEW	65
+#define SO_PREFER_BUSY_POLL	69
+#define SO_BUSY_POLL_BUDGET	70
+#define SO_NETNS_COOKIE		71
+#define SO_BUF_LOCK		72
+#define SO_RESERVE_MEM		73
+#define SO_TXREHASH		74
+#define SO_RCVMARK		75
+#define SO_DEVMEM_DONTNEED	80
+#define SCM_TS_OPT_ID		81
+#define SO_RCVPRIORITY		82
+#define SO_INQ			84
+#define SCM_INQ			SO_INQ
+
+/* New socket flags for send(2)/recv(2) from Linux include/linux/socket.h: */
+#ifndef MSG_WAITFORONE
+#define MSG_WAITFORONE		0x10000
+#endif
+#ifndef MSG_BATCH
+#define MSG_BATCH		0x40000
+#endif
+#ifndef MSG_EOF
+#define MSG_EOF			MSG_FIN
+#endif
+#ifndef MSG_SOCK_DEVMEM
+#define MSG_SOCK_DEVMEM		0x2000000
+#endif
+#ifndef MSG_SPLICE_PAGES
+#define MSG_SPLICE_PAGES	0x8000000
+#endif
+
+/* Socket-level ioctls missing from older Linux headers: */
+#define SIOCATMARK		0x8905
+#define SIOCOUTQNSD		0x894B
+
 /* From Linux include/uapi/linux/errqueue.h: */
 
 struct sock_extended_err {
@@ -85,9 +135,14 @@ struct sock_extended_err {
 #define SO_EE_ORIGIN_ICMP6	3
 #define SO_EE_ORIGIN_TXSTATUS	4
 #define SO_EE_ORIGIN_ZEROCOPY	5
+#define SO_EE_ORIGIN_TXTIME	6
 #define SO_EE_ORIGIN_TIMESTAMPING SO_EE_ORIGIN_TXSTATUS
 
 #define SO_EE_CODE_ZEROCOPY_COPIED	1
+#define SO_EE_CODE_TXTIME_INVALID_PARAM	1
+#define SO_EE_CODE_TXTIME_MISSED	2
+
+#define SO_EE_RFC4884_FLAG_INVALID	1
 
 struct scm_timestamping {
 	struct timespec ts[3];
@@ -118,13 +173,24 @@ enum {
 	SOF_TIMESTAMPING_OPT_STATS = (1<<12),
 	SOF_TIMESTAMPING_OPT_PKTINFO = (1<<13),
 	SOF_TIMESTAMPING_OPT_TX_SWHW = (1<<14),
+	SOF_TIMESTAMPING_BIND_PHC = (1 << 15),
 	SOF_TIMESTAMPING_OPT_ID_TCP = (1<<16),
+	SOF_TIMESTAMPING_OPT_RX_FILTER = (1 << 17),
+	SOF_TIMESTAMPING_TX_COMPLETION = (1 << 18),
 
-	SOF_TIMESTAMPING_LAST = SOF_TIMESTAMPING_OPT_TX_SWHW,
+	SOF_TIMESTAMPING_LAST = SOF_TIMESTAMPING_TX_COMPLETION,
 
 	SOF_TIMESTAMPING_MASK = (SOF_TIMESTAMPING_LAST - 1) |
 				 SOF_TIMESTAMPING_LAST
 };
+
+#ifndef SOF_TIMESTAMPING_TX_RECORD_MASK
+#define SOF_TIMESTAMPING_TX_RECORD_MASK	(SOF_TIMESTAMPING_TX_HARDWARE | \
+					 SOF_TIMESTAMPING_TX_SOFTWARE | \
+					 SOF_TIMESTAMPING_TX_SCHED | \
+					 SOF_TIMESTAMPING_TX_ACK | \
+					 SOF_TIMESTAMPING_TX_COMPLETION)
+#endif
 
 /* From Linux include/uapi/linux/eventpoll.h: */
 
