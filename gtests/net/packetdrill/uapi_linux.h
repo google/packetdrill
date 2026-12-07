@@ -83,6 +83,8 @@
 #define SO_TIMESTAMP_NEW	63
 #define SO_TIMESTAMPNS_NEW	64
 #define SO_TIMESTAMPING_NEW	65
+#define SO_RCVTIMEO_NEW		66
+#define SO_SNDTIMEO_NEW		67
 #define SO_PREFER_BUSY_POLL	69
 #define SO_BUSY_POLL_BUDGET	70
 #define SO_NETNS_COOKIE		71
@@ -112,10 +114,6 @@
 #ifndef MSG_SPLICE_PAGES
 #define MSG_SPLICE_PAGES	0x8000000
 #endif
-
-/* Socket-level ioctls missing from older Linux headers: */
-#define SIOCATMARK		0x8905
-#define SIOCOUTQNSD		0x894B
 
 /* From Linux include/uapi/linux/errqueue.h: */
 
@@ -152,6 +150,7 @@ enum {
 	SCM_TSTAMP_SND,		/* driver passed skb to NIC, or HW */
 	SCM_TSTAMP_SCHED,	/* data entered the packet scheduler */
 	SCM_TSTAMP_ACK,		/* data acknowledged by peer */
+	SCM_TSTAMP_COMPLETION,	/* packet tx completion */
 };
 
 /* From Linux include/uapi/linux/net_tstamp.h: */
